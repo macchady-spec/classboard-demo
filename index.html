@@ -526,7 +526,7 @@ var Core = (function () {
   var FEATURES = ['kaizen', 'walls', 'coffee', 'standups', 'scrum', 'chat'];
   function featuresOn(db) {
     var saved = settings(db).features || {}, out = {};
-    FEATURES.forEach(function (key) { out[key] = saved[key] === true; });
+    FEATURES.forEach(function (key) { out[key] = key in saved ? saved[key] === true : ['kaizen','walls','coffee'].indexOf(key) >= 0; });
     return out;
   }
 
